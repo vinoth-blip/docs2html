@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="~Alpha Dev's~ Document & PDF to HTML converter lets you convert documents and PDFs into clean, responsive HTML instantly. Fast, easy to use, and suitable for web projects.">
+    <meta property="og:title" content="~Alpha Dev's~ Document & PDF to HTML">
+    <meta property="og:description" content="Alpha Dev's Document & PDF to HTML converter makes it easy to convert documents and PDFs into clean, responsive HTML quickly and efficiently.">
+    <meta property="og:image" content="https://vinoth-elito.github.io/datatable/images/og-image.webp">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:url" content="https://docstohtml.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+    <meta name="msapplication-TileColor" content="#1e1e1e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="keywords" content="sliders, responsive sliders, alpha sliders, web components">
+    <meta name="author" content="Alpha Dev's">
+    <title>Alpha's Document & PDF to HTML Converter</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://vinoth-elito.github.io/datatable/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://vinoth-elito.github.io/datatable/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://vinoth-elito.github.io/datatable/favicon_io/favicon-16x16.png">
+    <link rel="shortcut icon" href="https://vinoth-elito.github.io/datatable/favicon_io/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+  :root {
+    --paper: #F6F3EA;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1A14;
+    --ink-soft: #756F5E;
+    --ink-faint: #000;
+    --link--input:#595555;
+    --p--cnt--color:#000;
+    --svg--stroke:#000;
+    --line: rgba(28, 26, 20, 0.12);
+    --line-strong: rgba(28, 26, 20, 0.22);
+    --accent: #D98A2B;
+    --accent-ink: #000;
+    --accent-soft: #F5E1BC;
+    --accent-soft-line: #E8C98C;
+    --success: #4C7A4A;
+    --success-soft: #E1EBDE;
+    --danger: #B3452F;
+    --danger-soft: #F5E0DA;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  [data-theme="dark"] {
+    --paper: #16150F;
+    --paper-raised: #1E1C15;
+    --ink: #F1EDE1;
+    --ink-soft: #A39C87;
+    --ink-faint: #fff;
+    --link--input:#ccc;
+    --p--cnt--color:#fff;
+    --svg--stroke:#fff;
+    --line: rgba(241, 237, 225, 0.1);
+    --line-strong: rgba(241, 237, 225, 0.18);
+    --accent: #E4A03F;
+    --accent-ink: #fff;
+    --accent-soft: #362A12;
+    --accent-soft-line: #5C4A20;
+    --success: #7FA97C;
+    --success-soft: #223126;
+    --danger: #D97A63;
+    --danger-soft: #3A231D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    padding: 0 20px 80px;
+    transition: background .2s ease, color .2s ease;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  header.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+    gap: 16px;
+  }
+  .drop-icon svg path{
+    stroke:var(--svg--stroke);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 18px; height: 18px; }
+  h1 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 6px 0 0;
+    max-width: 100%;
+    line-height: 1.5;
+  }
+  .theme-toggle {
+    border: 1px solid var(--line-strong);
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    border-radius: 100px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--ink-faint); color: var(--ink); }
+
+  .step {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-line);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--ink-soft);
+  }
+
+  .panel {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .tabs {
+    display: inline-flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 3px;
+    margin-bottom: 18px;
+  }
+  .tab {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border: none;
+    transition: background .15s, color .15s;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  [data-theme="dark"] .tab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .tabpage { display: none; }
+  .tabpage.active { display: block; }
+
+  .drop {
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .drop:hover, .drop.drag {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .drop input { display: none; }
+  .drop-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-ink);
+  }
+  .drop-icon svg { width: 16px; height: 16px; }
+  .drop p { margin: 0; font-size: 14px; }
+  .drop .fname { font-weight: 500; color: var(--ink); }
+  .drop .hint { color: var(--ink-faint); font-size: 12px; }
+
+  .pasteBox {
+    min-height: 150px;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+  .pasteBox:empty::before {
+    content: "Click here, then paste (Ctrl+V) content copied from Word or Google Docs";
+    color: var(--ink-faint);
+  }
+  .pasteBox:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pasteBox p{
+    color:var(--p--cnt--color)!important;
+    line-height: 1.5!important;
+  }
+  .pasteBox p br{
+    display:none;
+  }
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .field label {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    text-transform: lowercase;
+  }
+  .field input {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--ink);
+    width: 100%;
+  }
+  .field input:focus { outline: none; }
+  .field input::placeholder { color: var(--link--input); }
+  .field:focus-within { border-color: var(--accent); }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  button.act {
+    border: none;
+    border-radius: 100px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+  }
+  button.act:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:disabled {
+    background: var(--line-strong);
+    color: var(--ink-faint);
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+  }
+  .btn-secondary:hover { border-color: var(--ink-faint); color: var(--ink); }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 800px) {
+    .cols { grid-template-columns: 1fr; }
+    header.top { flex-direction: column; }
+  }
+  .out-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .out-head span {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--ink-soft);
+    text-transform: lowercase;
+  }
+  textarea {
+    width: 100%;
+    height: 420px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    resize: vertical;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .preview {
+    height: 420px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    background: var(--paper);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .status {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status.err { color: var(--danger); }
+  .status.ok { color: var(--success); }
+  .status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .alpha-dev {
+    display: inline-block;
+    padding: 2px 6px;
+    color: #fff;
+    animation: alphaBg 4s linear infinite;
+}
+
+@keyframes alphaBg {
+    0% {
+        color: var(--accent);
+    }
+
+    50% {
+        color: var(--accent-soft);
+    }
+
+    100% {
+        color: var(--accent);
+    }
+}
+</style>
+</head>
+<body data-theme="dark">
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" stroke="#1C1A14" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v5h5" stroke="#1C1A14" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 13h8M8 16.5h5" stroke="#1C1A14" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1><span class="alpha-dev">~Alpha Dev's~</span> Docs pdf to HTML</h1>
+        <p class="sub">Turn a PDF, Word doc, or anything you paste into clean HTML with your own classes. Everything stays right in your browser.</p>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span id="themeLabel">Light mode</span>
+    </button>
+  </header>
+  <div class="step"><span class="step-num">1</span><span class="step-title">Get content in</span></div>
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab active" id="tabUpload">Upload .docx</button>
+      <button class="tab" id="tabPdf">Upload PDF</button>
+      <button class="tab" id="tabPaste">Paste content</button>
+    </div>
+    <div class="tabpage active" id="pageUpload">
+      <label class="drop" id="dropZone">
+        <input type="file" id="fileInput" accept=".docx">
+        <div class="drop-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15V4M12 4l-4 4M12 4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="fname" id="fileName">Click to choose a .docx file, or drag it here</p>
+        <p class="hint">Only .docx files are supported</p>
+      </label>
+    </div>
+    <div class="tabpage" id="pagePdf">
+      <label class="drop" id="dropZonePdf">
+        <input type="file" id="fileInputPdf" accept=".pdf">
+        <div class="drop-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15V4M12 4l-4 4M12 4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="fname" id="fileNamePdf">Click to choose a .pdf file, or drag it here</p>
+        <p class="hint">Text-based PDFs only — scanned/image PDFs have no extractable text</p>
+      </label>
+    </div>
+    <div class="tabpage" id="pagePaste">
+      <div class="pasteBox" id="pasteBox" contenteditable="true"></div>
+      <p class="hint" style="margin-top:10px; color:var(--ink-faint); font-size:12px;">Copy content in Word, Google Docs, or a PDF viewer, click the box above, then paste.</p>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <div class="step"><span class="step-num">2</span><span class="step-title">Assign classes</span></div>
+  <div class="panel">
+    <div class="class-grid">
+      <div class="field wrapper-field"><label>wrapper div (whole output gets wrapped in this)</label><input type="text" id="cls-wrapper" placeholder="e.g. seo-content"></div>
+      <div class="field"><label>h1</label><input type="text" id="cls-h1" placeholder="page-title"></div>
+      <div class="field"><label>h2</label><input type="text" id="cls-h2" placeholder="section-title"></div>
+      <div class="field"><label>h3</label><input type="text" id="cls-h3" placeholder="sub-title"></div>
+      <div class="field"><label>p</label><input type="text" id="cls-p" placeholder="body-text"></div>
+      <div class="field"><label>ul</label><input type="text" id="cls-ul" placeholder="bullet-list"></div>
+      <div class="field"><label>ol</label><input type="text" id="cls-ol" placeholder="numbered-list"></div>
+      <div class="field"><label>li</label><input type="text" id="cls-li" placeholder="list-item"></div>
+      <div class="field"><label>a</label><input type="text" id="cls-a" placeholder="inline-link"></div>
+      <div class="field"><label>table</label><input type="text" id="cls-table" placeholder="data-table"></div>
+    </div>
+    <div class="actions">
+      <button class="act btn-primary" id="convertBtn" disabled>Convert</button>
+      <button class="act btn-secondary" id="resetBtn">Clear all classes</button>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
+      <input type="checkbox" id="cls-laravel-links" checked style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
+      Convert links to Laravel <code style="font-family:var(--font-mono); background:var(--paper); padding:1px 5px; border-radius:4px; font-size:12px;">{{ url('/path') }}</code> — uncheck to keep full <code style="font-family:var(--font-mono); background:var(--paper); padding:1px 5px; border-radius:4px; font-size:12px;">https://domain/path</code> links instead
+    </label>
+  </div>
+  <div id="outputStep" style="display:none;">
+    <div class="step"><span class="step-num">3</span><span class="step-title">Result</span></div>
+    <div class="panel">
+      <div class="cols">
+        <div>
+          <div class="out-head">
+            <span>html output</span>
+            <button class="act btn-secondary" id="copyBtn">Copy HTML</button>
+          </div>
+          <textarea id="htmlOut" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <div class="out-head">
+            <span>preview</span>
+            <button class="act btn-secondary" id="downloadBtn">Download .html</button>
+          </div>
+          <div class="preview" id="previewOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PDFJS_SOURCES = [
+  { lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js' },
+  { lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js' },
+  { lib: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js', worker: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js' }
+];
+function loadScriptTag(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(s);
+  });
+}
+let pdfjsReadyPromise = null;
+function ensurePdfJs() {
+  if (pdfjsReadyPromise) return pdfjsReadyPromise;
+  pdfjsReadyPromise = (async () => {
+    for (const source of PDFJS_SOURCES) {
+      try {
+        if (!window.pdfjsLib) {
+          await loadScriptTag(source.lib);
+        }
+        if (window.pdfjsLib && window.pdfjsLib.getDocument) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = source.worker;
+          return true;
+        }
+      } catch (e) {
+        // try the next CDN
+      }
+    }
+    throw new Error('Could not load the PDF engine from any source. Check your internet connection, or your network/firewall may be blocking cdnjs.cloudflare.com, cdn.jsdelivr.net, and unpkg.com.');
+  })();
+  return pdfjsReadyPromise;
+}
+let docxArrayBuffer = null;
+let pdfArrayBuffer = null;
+let baseFileName = "output";
+let activeSource = "upload";
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const fileName = document.getElementById('fileName');
+const dropZonePdf = document.getElementById('dropZonePdf');
+const fileInputPdf = document.getElementById('fileInputPdf');
+const fileNamePdf = document.getElementById('fileNamePdf');
+const statusEl = document.getElementById('status');
+const convertBtn = document.getElementById('convertBtn');
+const resetBtn = document.getElementById('resetBtn');
+const outputStep = document.getElementById('outputStep');
+const htmlOut = document.getElementById('htmlOut');
+const previewOut = document.getElementById('previewOut');
+const copyBtn = document.getElementById('copyBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const pasteBox = document.getElementById('pasteBox');
+const tabUpload = document.getElementById('tabUpload');
+const tabPdf = document.getElementById('tabPdf');
+const tabPaste = document.getElementById('tabPaste');
+const pageUpload = document.getElementById('pageUpload');
+const pagePdf = document.getElementById('pagePdf');
+const pagePaste = document.getElementById('pagePaste');
+const themeToggle = document.getElementById('themeToggle');
+const themeLabel = document.getElementById('themeLabel');
+function setStatus(msg, cls) {
+  statusEl.innerHTML = '<span class="dot"></span><span>' + msg + '</span>';
+  statusEl.className = 'status' + (cls ? ' ' + cls : '');
+}
+const savedTheme = localStorage.getItem('markup-theme') || 'dark';
+document.body.setAttribute('data-theme', savedTheme);
+themeLabel.textContent = savedTheme === 'dark' ? 'Light mode' : 'Dark mode';
+themeToggle.addEventListener('click', () => {
+  const current = document.body.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.body.setAttribute('data-theme', next);
+  themeLabel.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+  localStorage.setItem('markup-theme', next);
+});
+tabUpload.addEventListener('click', () => switchTab('upload'));
+tabPdf.addEventListener('click', () => {
+  switchTab('pdf');
+  ensurePdfJs().catch(() => { /* surfaced properly on actual convert attempt */ });
+});
+tabPaste.addEventListener('click', () => switchTab('paste'));
+function switchTab(which) {
+  activeSource = which;
+  tabUpload.classList.toggle('active', which === 'upload');
+  tabPdf.classList.toggle('active', which === 'pdf');
+  tabPaste.classList.toggle('active', which === 'paste');
+  pageUpload.classList.toggle('active', which === 'upload');
+  pagePdf.classList.toggle('active', which === 'pdf');
+  pagePaste.classList.toggle('active', which === 'paste');
+  updateConvertState();
+}
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag');
+  if (e.dataTransfer.files.length) handleDocxFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length) handleDocxFile(e.target.files[0]);
+});
+function handleDocxFile(file) {
+  if (!file.name.toLowerCase().endsWith('.docx')) {
+    setStatus('Please choose a .docx file.', 'err');
+    return;
+  }
+  baseFileName = file.name.replace(/\.docx$/i, '');
+  fileName.textContent = file.name;
+  setStatus('File ready. Set classes below and click Convert.', 'ok');
+  const reader = new FileReader();
+  reader.onload = e => {
+    docxArrayBuffer = e.target.result;
+    updateConvertState();
+  };
+  reader.readAsArrayBuffer(file);
+  fileInput.value = '';
+}
+dropZonePdf.addEventListener('dragover', e => { e.preventDefault(); dropZonePdf.classList.add('drag'); });
+dropZonePdf.addEventListener('dragleave', () => dropZonePdf.classList.remove('drag'));
+dropZonePdf.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZonePdf.classList.remove('drag');
+  if (e.dataTransfer.files.length) handlePdfFile(e.dataTransfer.files[0]);
+});
+fileInputPdf.addEventListener('change', e => {
+  if (e.target.files.length) handlePdfFile(e.target.files[0]);
+});
+function handlePdfFile(file) {
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    setStatus('Please choose a .pdf file.', 'err');
+    return;
+  }
+  baseFileName = file.name.replace(/\.pdf$/i, '');
+  fileNamePdf.textContent = file.name;
+  setStatus('File ready. Set classes below and click Convert.', 'ok');
+  const reader = new FileReader();
+  reader.onload = e => {
+    pdfArrayBuffer = e.target.result;
+    updateConvertState();
+  };
+  reader.readAsArrayBuffer(file);
+  fileInputPdf.value = '';
+}
+pasteBox.addEventListener('paste', () => {
+  setTimeout(() => {
+    setStatus('Content pasted. Set classes below and click Convert.', 'ok');
+    updateConvertState();
+  }, 0);
+});
+pasteBox.addEventListener('input', updateConvertState);
+function updateConvertState() {
+  if (activeSource === 'upload') {
+    convertBtn.disabled = !docxArrayBuffer;
+  } else if (activeSource === 'pdf') {
+    convertBtn.disabled = !pdfArrayBuffer;
+  } else {
+    convertBtn.disabled = pasteBox.innerHTML.trim().length === 0;
+  }
+}
+resetBtn.addEventListener('click', () => {
+  document.querySelectorAll('.field input').forEach(i => i.value = '');
+});
+convertBtn.addEventListener('click', () => {
+  if (activeSource === 'upload') {
+    convertFromDocx();
+  } else if (activeSource === 'pdf') {
+    convertFromPdf();
+  } else {
+    convertFromPaste();
+  }
+});
+function convertFromDocx() {
+  if (!docxArrayBuffer) return;
+  setStatus('Converting…', '');
+  const styleMap = [
+    "p[style-name='Heading 1'] => h1:fresh",
+    "p[style-name='Heading 2'] => h2:fresh",
+    "p[style-name='Heading 3'] => h3:fresh",
+    "p[style-name='Title'] => h1:fresh"
+  ];
+  const skipImages = mammoth.images.imgElement(function () {
+    return Promise.resolve({});
+  });
+  mammoth.convertToHtml({ arrayBuffer: docxArrayBuffer.slice(0) }, { styleMap: styleMap, convertImage: skipImages })
+    .then(result => {
+      finishConvert(result.value, result.messages.length
+        ? 'Converted with ' + result.messages.length + ' notice(s) from the converter.'
+        : 'Converted successfully.');
+    })
+    .catch(err => {
+      setStatus('Conversion failed: ' + err.message, 'err');
+    });
+}
+async function convertFromPdf() {
+  if (!pdfArrayBuffer) return;
+  setStatus('Loading PDF engine…', '');
+  try {
+    await ensurePdfJs();
+  } catch (err) {
+    setStatus(err.message, 'err');
+    return;
+  }
+  setStatus('Extracting text from PDF…', '');
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: pdfArrayBuffer.slice(0) }).promise;
+    const allLines = [];
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const textContent = await page.getTextContent();
+      const lines = [];
+      let currentY = null;
+      let currentLine = [];
+      textContent.items.forEach(item => {
+        const y = Math.round(item.transform[5]);
+        if (currentY === null || Math.abs(y - currentY) > 2) {
+          if (currentLine.length) lines.push(currentLine.join(' '));
+          currentLine = [item.str];
+          currentY = y;
+        } else {
+          currentLine.push(item.str);
+        }
+      });
+      if (currentLine.length) lines.push(currentLine.join(' '));
+      lines.forEach(line => {
+        const trimmed = line.replace(/\s+/g, ' ').trim();
+        if (trimmed) allLines.push(trimmed);
+      });
+    }
+    const paragraphs = mergeLinesIntoParagraphs(allLines);
+    const container = document.createElement('div');
+    paragraphs.forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      container.appendChild(p);
+    });
+    finishConvert(
+      container.innerHTML,
+      'Extracted text from ' + pdf.numPages + ' page(s). PDFs don\'t carry heading styles, so lines that should be headings will need the literal <h1>/<h2> text marker, or adjust them manually after.'
+    );
+  } catch (err) {
+    setStatus('PDF extraction failed: ' + err.message, 'err');
+  }
+}
+function mergeLinesIntoParagraphs(lines) {
+  const paragraphs = [];
+  let current = '';
+  lines.forEach(line => {
+    current = current ? current + ' ' + line : line;
+    if (/[.!?:]["')\]]?$/.test(line)) {
+      paragraphs.push(current.trim());
+      current = '';
+    }
+  });
+  if (current.trim()) paragraphs.push(current.trim());
+  return paragraphs;
+}
+function convertFromPaste() {
+  setStatus('Converting…', '');
+  finishConvert(pasteBox.innerHTML, 'Converted successfully.');
+}
+function finishConvert(rawHtml, statusMsg) {
+  const cleaned = cleanupHtml(rawHtml);
+  const classed = applyClasses(cleaned);
+  const wrapped = wrapOutput(classed);
+  previewOut.innerHTML = wrapped.innerHTML;
+  htmlOut.value = prettyPrint(wrapped, 0);
+  outputStep.style.display = 'block';
+  setStatus(statusMsg, 'ok');
+}
+function cleanupHtml(html) {
+  const container = document.createElement('div');
+  container.innerHTML = html;
+  removeInstructionParagraphs(container);
+  stripImages(container);
+  normalizeInlineFormatting(container);
+  unwrapStrongTags(container);
+  unwrapUnderlineTags(container);
+  stripWordCruft(container);
+  cleanIdsAndAnchors(container);
+  convertLinksToLaravelUrl(container);
+  convertSplitLiteralHeadings(container);
+  convertLiteralHeadingText(container);
+  normalizeLeafDivsToParagraphs(container);
+  unwrapParagraphsInListsAndCells(container);
+  removeStrayBreaks(container);
+  cleanEmptyTableCells(container);
+  unwrapEmptyElements(container);
+  return container.innerHTML;
+}
+const INSTRUCTION_PATTERNS = [
+  /^page:/i,
+  /^page url:/i,
+  /^link:/i,
+  /^note:\s*$/i,
+  /each page must contain exactly one/i,
+  /do not use multiple\s*<?h1>?\s*tags/i,
+  /follow the (existing|below) structure/i,
+  /avoid introducing new or unnecessary heading/i,
+  /carefully review the content to ensure/i,
+  /maintain the hierarchy exactly/i,
+  /^reference image:?$/i
+];
+function removeInstructionParagraphs(root) {
+  root.querySelectorAll('p, div').forEach(el => {
+    const text = el.textContent.trim();
+    if (!text) return;
+    if (INSTRUCTION_PATTERNS.some(re => re.test(text))) {
+      el.remove();
+    }
+  });
+}
+function cleanIdsAndAnchors(root) {
+  root.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  root.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.replaceWith(...a.childNodes);
+  });
+  root.querySelectorAll('a:not([href])').forEach(a => {
+    if (a.textContent.trim()) {
+      a.replaceWith(...a.childNodes);
+    } else {
+      a.remove();
+    }
+  });
+}
+function convertLinksToLaravelUrl(root) {
+  const checkbox = document.getElementById('cls-laravel-links');
+  if (checkbox && !checkbox.checked) return;
+  root.querySelectorAll('a[href]').forEach(a => {
+    let href = a.getAttribute('href');
+    if (!href) return;
+    href = href.trim();
+    let testHref = href;
+    if (testHref.startsWith('//')) {
+      testHref = 'https:' + testHref;
+    } else if (/^www\./i.test(testHref)) {
+      testHref = 'https://' + testHref;
+    }
+    if (/^https?:\/\//i.test(testHref)) {
+      let parsed;
+      try {
+        parsed = new URL(testHref);
+      } catch (e) {
+        return;
+      }
+      const path = parsed.pathname + parsed.search + parsed.hash;
+      a.setAttribute('href', "{{ url('" + (path || '/') + "') }}");
+    } else if (href.startsWith('/')) {
+      a.setAttribute('href', "{{ url('" + href + "') }}");
+    }
+  });
+}
+function convertSplitLiteralHeadings(root) {
+  const paragraphs = Array.from(root.querySelectorAll('p, div'));
+  paragraphs.forEach(p => {
+    if (!p.isConnected) return;
+    const openMatch = p.textContent.trim().match(/^<\s*(h[1-6])\s*>$/i);
+    if (!openMatch) return;
+    const tag = openMatch[1].toLowerCase();
+    let next = p.nextElementSibling;
+    while (next && !next.textContent.trim()) next = next.nextElementSibling;
+    if (!next) { p.remove(); return; }
+    const closeRe = new RegExp('<\\/?\\s*' + tag + '\\s*>', 'gi');
+    const headingText = next.textContent.replace(closeRe, '').trim();
+    const heading = document.createElement(tag);
+    heading.textContent = headingText;
+    next.replaceWith(heading);
+    p.remove();
+    let after = heading.nextElementSibling;
+    while (after && !after.textContent.trim()) after = after.nextElementSibling;
+    if (after && new RegExp('^<\\/\\s*' + tag + '\\s*>$', 'i').test(after.textContent.trim())) {
+      after.remove();
+    }
+  });
+}
+function unwrapParagraphsInListsAndCells(root) {
+  root.querySelectorAll('li, td, th').forEach(container => {
+    const directParagraphs = Array.from(container.children).filter(c => c.tagName === 'P');
+    directParagraphs.forEach((p, i) => {
+      if (i < directParagraphs.length - 1) {
+        p.after(document.createElement('br'));
+      }
+      p.replaceWith(...p.childNodes);
+    });
+  });
+}
+function stripImages(root) {
+  root.querySelectorAll('img').forEach(img => img.remove());
+}
+function normalizeInlineFormatting(root) {
+  const map = { b: 'strong', i: 'em' };
+  Object.keys(map).forEach(oldTag => {
+    root.querySelectorAll(oldTag).forEach(el => {
+      const replacement = document.createElement(map[oldTag]);
+      if (el.className) replacement.className = el.className;
+      while (el.firstChild) replacement.appendChild(el.firstChild);
+      el.replaceWith(replacement);
+    });
+  });
+}
+function unwrapStrongTags(root) {
+  root.querySelectorAll('strong').forEach(el => {
+    el.replaceWith(...el.childNodes);
+  });
+}
+function unwrapUnderlineTags(root) {
+  root.querySelectorAll('u').forEach(el => {
+    el.replaceWith(...el.childNodes);
+  });
+}
+function stripWordCruft(root) {
+  root.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
+  root.querySelectorAll('*').forEach(el => {
+    Array.from(el.attributes).forEach(a => {
+      if (a.name.startsWith('mso') || a.name.startsWith('o:') || a.name.startsWith('v:') || a.name === 'lang' || a.name === 'align') {
+        el.removeAttribute(a.name);
+      }
+    });
+  });
+  root.querySelectorAll('meta, style, script, link').forEach(el => el.remove());
+  root.querySelectorAll('font').forEach(el => el.replaceWith(...el.childNodes));
+  root.querySelectorAll('span').forEach(el => {
+    if (!el.className) el.replaceWith(...el.childNodes);
+  });
+}
+function convertLiteralHeadingText(root) {
+  const headingPattern = /^\s*<\s*(h[1-6])\s*>([\s\S]*?)<\s*\/\s*\1\s*>\s*$/i;
+  const walk = Array.from(root.querySelectorAll('p, h1, h2, h3, h4, h5, h6, div'));
+  walk.forEach(el => {
+    const text = el.textContent;
+    const match = text.match(headingPattern);
+    if (match) {
+      const tag = match[1].toLowerCase();
+      const inner = match[2].trim();
+      const heading = document.createElement(tag);
+      heading.textContent = inner;
+      el.replaceWith(heading);
+    }
+  });
+}
+function normalizeLeafDivsToParagraphs(root) {
+  const divs = Array.from(root.querySelectorAll('div'));
+  divs.forEach(div => {
+    const hasBlockChild = Array.from(div.children).some(c => BLOCK_TAGS.has(c.tagName.toLowerCase()));
+    if (!hasBlockChild && div.textContent.trim()) {
+      const p = document.createElement('p');
+      p.innerHTML = div.innerHTML;
+      div.replaceWith(p);
+    }
+  });
+}
+function removeStrayBreaks(root) {
+  root.querySelectorAll('br').forEach(br => {
+    const prevIsBr = br.previousSibling && br.previousSibling.nodeType === 1 && br.previousSibling.tagName === 'BR';
+    const nextIsBr = br.nextSibling && br.nextSibling.nodeType === 1 && br.nextSibling.tagName === 'BR';
+    if (prevIsBr || nextIsBr) {
+      br.remove();
+      return;
+    }
+    const noTextBefore = !br.previousSibling || (br.previousSibling.nodeType === 3 && !br.previousSibling.textContent.trim());
+    const noTextAfter = !br.nextSibling || (br.nextSibling.nodeType === 3 && !br.nextSibling.textContent.trim());
+    if (noTextBefore && noTextAfter) {
+      br.remove();
+    } else {
+      br.replaceWith(' ');
+    }
+  });
+}
+function cleanEmptyTableCells(root) {
+  root.querySelectorAll('table').forEach(table => {
+    table.querySelectorAll('tr').forEach(tr => {
+      Array.from(tr.querySelectorAll('td, th')).forEach(cell => {
+        const hasMeaningfulChild = cell.querySelectorAll('img, a, input, select, textarea').length > 0;
+        const isEmpty = !cell.textContent.trim() && !hasMeaningfulChild;
+        const isMerged = cell.hasAttribute('colspan') || cell.hasAttribute('rowspan');
+        if (isEmpty && !isMerged) {
+          cell.remove();
+        }
+      });
+      if (tr.querySelectorAll('td, th').length === 0) {
+        tr.remove();
+      }
+    });
+    if (table.querySelectorAll('tr').length === 0) {
+      table.remove();
+    }
+  });
+}
+function unwrapEmptyElements(root) {
+  let changed = true;
+  while (changed) {
+    changed = false;
+    root.querySelectorAll('p, span, div, h1, h2, h3, h4, h5, h6, li').forEach(el => {
+      if (!el.textContent.trim() && el.children.length === 0) {
+        el.remove();
+        changed = true;
+      }
+    });
+  }
+}
+function applyClasses(html) {
+  const map = {
+    h1: document.getElementById('cls-h1').value.trim(),
+    h2: document.getElementById('cls-h2').value.trim(),
+    h3: document.getElementById('cls-h3').value.trim(),
+    p: document.getElementById('cls-p').value.trim(),
+    ul: document.getElementById('cls-ul').value.trim(),
+    ol: document.getElementById('cls-ol').value.trim(),
+    li: document.getElementById('cls-li').value.trim(),
+    a: document.getElementById('cls-a').value.trim(),
+    table: document.getElementById('cls-table').value.trim()
+  };
+  const container = document.createElement('div');
+  container.innerHTML = html;
+  Object.keys(map).forEach(tag => {
+    if (!map[tag]) return;
+    container.querySelectorAll(tag).forEach(el => {
+      el.classList.add(map[tag]);
+    });
+  });
+ 
+  return container.innerHTML;
+}
+function wrapOutput(html) {
+  const wrapperClass = document.getElementById('cls-wrapper').value.trim();
+  const wrapper = document.createElement('div');
+  if (wrapperClass) wrapper.className = wrapperClass;
+  wrapper.innerHTML = html;
+  return wrapper;
+}
+const BLOCK_TAGS = new Set([
+  'div','p','h1','h2','h3','h4','h5','h6',
+  'ul','ol','li','table','thead','tbody','tr','td','th',
+  'section','article','header','footer','blockquote','figure'
+]);
+const VOID_TAGS = new Set(['br','img','hr','input','meta','link']);
+function prettyPrint(node, depth) {
+  if (node.nodeType === 3) {
+    return node.textContent.replace(/\s+/g, ' ');
+  }
+  if (node.nodeType !== 1) return '';
+  const tag = node.tagName.toLowerCase();
+  const attrs = Array.from(node.attributes)
+    .map(a => ` ${a.name}="${a.value}"`)
+    .join('');
+ 
+  if (VOID_TAGS.has(tag)) {
+    return `<${tag}${attrs}>`;
+  }
+  const children = Array.from(node.childNodes).filter(c => {
+    if (c.nodeType === 3) return c.textContent.trim().length > 0;
+    return c.nodeType === 1;
+  });
+  const hasBlockChild = children.some(c => c.nodeType === 1 && BLOCK_TAGS.has(c.tagName.toLowerCase()));
+  if (BLOCK_TAGS.has(tag) && hasBlockChild) {
+    const indent = '  '.repeat(depth);
+    const childIndent = '  '.repeat(depth + 1);
+    if (children.length === 0) {
+      return `${indent}<${tag}${attrs}></${tag}>`;
+    }
+    const inner = children
+      .map(c => childIndent + prettyPrint(c, depth + 1))
+      .join('\n');
+    return `${indent}<${tag}${attrs}>\n${inner}\n${indent}</${tag}>`;
+  }
+  const indent = '  '.repeat(depth);
+  const inner = children.map(c => prettyPrint(c, depth)).join('').replace(/\s+/g, ' ').trim();
+  return `${indent}<${tag}${attrs}>${inner}</${tag}>`;
+}
+ 
+copyBtn.addEventListener('click', () => {
+  htmlOut.select();
+  navigator.clipboard.writeText(htmlOut.value).then(() => {
+    const original = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => copyBtn.textContent = original, 1500);
+  });
+});
+downloadBtn.addEventListener('click', () => {
+  const blob = new Blob([htmlOut.value], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = baseFileName + '.html';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
